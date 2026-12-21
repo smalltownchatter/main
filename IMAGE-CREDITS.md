@@ -48,7 +48,8 @@ These came from Chelsey's "Small Town Chatter / Images" folder on November 21, 2
 | `stone-bridge-autumn-river.jpg` | About: "Proud of where I come from"; Home: photography card (from IMG_8233.HEIC) | Chelsey's own photo? _to confirm_ |
 | `ottawa-valley-coffee-storefront.jpg` | Home: hero main photo (from IMG_7277.HEIC) | Chelsey's own photo? _to confirm_ |
 | `mom-holding-newborn.jpg` | Photography: "milestones" photo (from IMG_1460.HEIC) | Chelsey's own photo? _to confirm_ |
-| `birthday-girl-cake.jpg` | Photography: hero small photo (from IMG_5571.jpg) | Chelsey's own photo? _to confirm_ |
+| `engagement-woodland-walk.jpg` | Photography: hero small photo + gallery carousel (from Engagement - K+I.jpg) | Chelsey's own photo |
+| `proposal-clifftop-lookout.jpg` | Photography: gallery carousel (from Engagement - K+I-14.jpg) | Chelsey's own photo |
 | `cupcake-dessert-table.jpg` | Photography: style section photo (supplied 2026-11-23) | Chelsey's own photo? _to confirm_ |
 | `kids-by-the-pond.jpg` | Photography: hero main photo (from Nyah.jpg) | Chelsey's own photo |
 | `campfire-at-night.jpg` | Photography: "From my camera" (from fire.jpg) | Chelsey's own photo |
