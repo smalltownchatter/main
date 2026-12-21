@@ -14,9 +14,9 @@ export const eventTypes = [
     text: 'The gifts, the games, the happy tears and all the sweet little details you planned for the parent-to-be.',
   },
   {
-    title: 'Retirement parties',
-    icon: 'cake',
-    text: 'Speeches, stories and proud smiles as you celebrate years of hard work and everything that comes next.',
+    title: 'Engagements',
+    icon: 'rings',
+    text: 'The question, the yes and the way you look at each other right after. A once-in-a-lifetime love, captured to treasure forever.',
   },
   {
     title: 'Birthdays and milestones',
