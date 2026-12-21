@@ -18,8 +18,8 @@ import type { ImageMetadata } from 'astro';
 const shots = import.meta.glob<{ default: ImageMetadata }>('/src/assets/work/*.{jpg,png,webp}', { eager: true });
 const work = [
   { name: 'Itty Bitty Woodlands', url: 'https://www.ittybittywoodlands.com', domain: 'ittybittywoodlands.com', file: 'ittybittywoodlands' },
-  { name: 'Itty Bitty Pause', url: 'https://ittybittypause.square.site', domain: 'ittybittypause.com', file: 'ittybittypause' },
   { name: 'Vanguard Municipal', url: 'https://vanguard-municipal.ca/', domain: 'vanguard-municipal.ca', file: 'vanguard-municipal', page: 'About page' },
+  { name: 'Itty Bitty Pause', url: 'https://ittybittypause.square.site', domain: 'ittybittypause.com', file: 'ittybittypause' },
 ]
   .map((w) => ({ ...w, img: Object.entries(shots).find(([k]) => k.includes(`/${w.file}.`))?.[1].default }))
   .filter((w) => w.img);
@@ -216,17 +216,27 @@ const schema = [
             <p class="eyebrow">Portfolio</p>
             <h2 id="work-title">Some of <span class="accent">my work</span></h2>
           </div>
-          <div class="work__grid">
+          <div class="work__carousel" data-work-carousel>
+          <div class="work__track" tabindex="0" role="region" aria-label="Website portfolio. Use the arrow buttons or scroll sideways to see more.">
             {work.map((w) => (
               <a class="work__card" href={w.url} target="_blank" rel="noopener">
                 <span class="work__frame">
                   <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <Image src={w.img!} alt={`Screenshot of the ${w.name} website ${w.page ?? 'homepage'}`} widths={[560, 840, 1120]} sizes="(min-width: 900px) 46vw, 92vw" class="work__img" />
+                  <Image src={w.img!} alt={`Screenshot of the ${w.name} website ${w.page ?? 'homepage'}`} widths={[560, 840, 1120]} sizes="(min-width: 760px) 520px, 82vw" class="work__img" />
                 </span>
                 <span class="work__name">{w.name}</span>
                 <span class="work__domain">{w.domain} <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></span>
               </a>
             ))}
+          </div>
+          <div class="work__controls">
+            <button type="button" class="work__btn" data-dir="-1" aria-label="Previous websites">
+              <span aria-hidden="true">←</span>
+            </button>
+            <button type="button" class="work__btn" data-dir="1" aria-label="Next websites">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
           </div>
         </div>
       </section>
@@ -321,17 +331,79 @@ const schema = [
   </CtaBand>
 </Base>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-work-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.work__track')!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('.work__btn')];
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      buttons[0].disabled = track.scrollLeft <= 2;
+      buttons[1].disabled = track.scrollLeft >= max;
+    };
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        track.scrollBy({ left: Number(b.dataset.dir) * track.clientWidth * 0.85 });
+      }),
+    );
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
 <style>
-  .work__grid {
-    display: grid;
-    gap: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  .work__track {
+    display: flex;
+    gap: clamp(1rem, 0.6rem + 1.5vw, 2rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 0.25rem 0.25rem 0.5rem;
+    scroll-padding-inline: 0.25rem;
   }
-  @media (min-width: 760px) {
-    .work__grid {
-      grid-template-columns: 1fr 1fr;
+  .work__track::-webkit-scrollbar {
+    display: none;
+  }
+  .work__track:focus-visible {
+    outline: 3px solid var(--terra-deep);
+    outline-offset: 4px;
+  }
+  .work__controls {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .work__btn {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--charcoal);
+    background: var(--white);
+    color: var(--charcoal);
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .work__btn:hover:not(:disabled) {
+    background: var(--charcoal);
+    color: var(--white);
+  }
+  .work__btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .work__track {
+      scroll-behavior: auto;
     }
   }
   .work__card {
+    flex: none;
+    width: min(520px, 82vw);
+    scroll-snap-align: start;
     display: grid;
     gap: 0.35rem;
     color: var(--charcoal);
