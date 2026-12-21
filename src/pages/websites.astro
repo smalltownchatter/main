@@ -19,6 +19,7 @@ const shots = import.meta.glob<{ default: ImageMetadata }>('/src/assets/work/*.{
 const work = [
   { name: 'Itty Bitty Woodlands', url: 'https://www.ittybittywoodlands.com', domain: 'ittybittywoodlands.com', file: 'ittybittywoodlands' },
   { name: 'Itty Bitty Pause', url: 'https://ittybittypause.square.site', domain: 'ittybittypause.com', file: 'ittybittypause' },
+  { name: 'Vanguard Municipal', url: 'https://vanguard-municipal.ca/', domain: 'vanguard-municipal.ca', file: 'vanguard-municipal', page: 'About page' },
 ]
   .map((w) => ({ ...w, img: Object.entries(shots).find(([k]) => k.includes(`/${w.file}.`))?.[1].default }))
   .filter((w) => w.img);
@@ -220,7 +221,7 @@ const schema = [
               <a class="work__card" href={w.url} target="_blank" rel="noopener">
                 <span class="work__frame">
                   <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <Image src={w.img!} alt={`Screenshot of the ${w.name} website homepage`} widths={[560, 840, 1120]} sizes="(min-width: 900px) 46vw, 92vw" class="work__img" />
+                  <Image src={w.img!} alt={`Screenshot of the ${w.name} website ${w.page ?? 'homepage'}`} widths={[560, 840, 1120]} sizes="(min-width: 900px) 46vw, 92vw" class="work__img" />
                 </span>
                 <span class="work__name">{w.name}</span>
                 <span class="work__domain">{w.domain} <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></span>
