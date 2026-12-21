@@ -196,11 +196,11 @@ export const photos = {
     alt: 'A smiling woman in a knit hat cuddling a sleeping newborn baby',
     w: 1600, h: 2130,
   },
-  'birthday-girl-cake': {
-    file: 'birthday-girl-cake.jpg',
-    alt: 'A little girl laughing and pointing beside her doll birthday cake',
-    w: 1096, h: 1384,
-    focus: '50% 50%',
+  'engagement-woodland-walk': {
+    file: 'engagement-woodland-walk.jpg',
+    alt: 'An engaged couple walking hand in hand down a leaf-covered woodland trail',
+    w: 1800, h: 1200,
+    focus: '42% 50%',
   },
   'cupcake-dessert-table': {
     file: 'cupcake-dessert-table.jpg',
