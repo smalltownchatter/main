@@ -196,6 +196,11 @@ export const photos = {
     alt: 'A smiling woman in a knit hat cuddling a sleeping newborn baby',
     w: 1600, h: 2130,
   },
+  'clifftop-lookout-with-dog': {
+    file: 'clifftop-lookout-with-dog.jpg',
+    alt: 'A hiker and her dog perched on a rocky clifftop lookout above a green forested valley under a cloudy sky',
+    w: 1200, h: 1200,
+  },
   'proposal-clifftop-lookout': {
     file: 'proposal-clifftop-lookout.jpg',
     alt: 'A man down on one knee proposing on a rocky clifftop lookout above a forested valley under stormy skies',
