@@ -196,6 +196,11 @@ export const photos = {
     alt: 'A smiling woman in a knit hat cuddling a sleeping newborn baby',
     w: 1600, h: 2130,
   },
+  'proposal-clifftop-lookout': {
+    file: 'proposal-clifftop-lookout.jpg',
+    alt: 'A man down on one knee proposing on a rocky clifftop lookout above a forested valley under stormy skies',
+    w: 1800, h: 1278,
+  },
   'engagement-woodland-walk': {
     file: 'engagement-woodland-walk.jpg',
     alt: 'An engaged couple walking hand in hand down a leaf-covered woodland trail',
